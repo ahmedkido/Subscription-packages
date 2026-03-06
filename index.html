@@ -2,668 +2,1013 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <!-- إضافة منع التكبير والتصغير (Zoom) -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>باقات تصميم السوشيال ميديا | Ahmed Alkhazali</title>
-    <!-- خط تجوال الحديث -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>باقات تصميم السوشيال ميديا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* =========================================
-           متغيرات الألوان (الوضع الداكن الفخم)
-           ========================================= */
-        :root {
-            --bg-color: #030303; 
-            --text-primary: #ffffff;
-            --text-secondary: #a1a1aa;
-            --card-bg: #0c0c0e;
-            --border-color: #1f1f1f;
-            --accent-color: #ffffff;
-            --accent-hover: #e0e0e0;
-            --shadow-glow: 0 0 25px rgba(255, 255, 255, 0.03);
-            --radius-lg: 20px; /* تصغير طفيف لانحناء الحواف */
-            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+        @import url('https://unpkg.com/normalize.css') layer(normalize);
 
-        * {
-            margin: 0;
-            padding: 0;
+        @layer normalize, base, demo;
+
+        @layer base {
+          :root {
+            --font-size-min: 16;
+            --font-size-max: 20;
+            --font-ratio-min: 1.2;
+            --font-ratio-max: 1.33;
+            --font-width-min: 375;
+            --font-width-max: 1500;
+          }
+
+          html {
+            color-scheme: dark;
+          }
+
+          *,
+          *:after,
+          *:before {
             box-sizing: border-box;
-            text-size-adjust: none; 
-            -webkit-text-size-adjust: none;
-        }
+          }
 
-        body {
-            font-family: 'Tajawal', sans-serif;
-            /* إضافة توهج خلفي خفيف جداً يكسر حدة الأسود */
-            background: radial-gradient(circle at top center, #111111 0%, #000000 60%);
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.5;
-            font-weight: 500;
-            -webkit-font-smoothing: antialiased;
+          body {
+            background: #000000; /* خلفية سوداء تماماً */
+            color: #ffffff;
+            min-height: 100vh;
+            margin: 0;
+            padding: 4rem 2rem;
+            font-family: 'Cairo', system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
+          }
 
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
-        button { font-family: inherit; cursor: pointer; border: none; background: none; }
-
-        .container {
-            width: 100%;
-            max-width: 1100px; /* تصغير عرض الحاوية قليلاً */
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* =========================================
-           شريط التنقل (Navbar)
-           ========================================= */
-        header {
+          /* خلفية الورقة البيانية (Grid) */
+          body::before {
+            content: '';
+            height: 100vh;
+            width: 100vw;
             position: fixed;
             top: 0;
+            left: 0;
+            background-image:
+              linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: -1;
+          }
+
+          /* Utilities */
+          .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+          }
+        }
+
+        @layer demo {
+          .packages-wrapper {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            z-index: 10;
+            max-width: 1200px;
             width: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-            z-index: 100;
-            transition: transform 0.4s ease; /* حركة الإخفاء */
-        }
+          }
 
-        /* كلاس لإخفاء الشريط عند النزول */
-        header.header-hidden {
-            transform: translateY(-100%);
-        }
+          .package-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 340px;
+          }
 
-        .nav-content {
+          .chaos-button {
+            position: relative;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 70px;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.3s;
+            background: linear-gradient(#2a2a35, #15151e);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+          }
+
+          .chaos-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+          }
+
+          .chaos-button:active {
+            transform: translateY(2px) scale(0.98);
+          }
+
+          .chaos-canvas {
+            position: absolute;
+            inset: 2px;
+            display: block;
+            height: calc(100% - 4px);
+            width: calc(100% - 4px);
+            border-radius: 18px;
+          }
+          
+          .chaos-label {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            pointer-events: none;
+          }
+
+          .chaos-label-inner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+          }
+
+          .chaos-subtitle {
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0.9;
+            margin-top: -2px;
+          }
+
+          /* Details Panel (Glassmorphism) */
+          .package-details {
+            height: 0;
+            overflow: hidden;
+            opacity: 0;
+            width: 95%;
+            margin-top: -15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0 0 20px 20px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: none;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            z-index: 1;
+          }
+
+          .details-inner {
+            padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+          }
+
+          .price-tag {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+          }
+
+          .price-tag span {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #a0aec0;
+            margin-top: 0.2rem;
+          }
+
+          .package-summary {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+          }
+
+          /* تصميم إجمالي التصاميم */
+          .total-designs {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 0.6rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: 1px dashed rgba(255,255,255,0.2);
+          }
+
+          .total-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+          }
+
+          .total-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+          }
+
+          .total-text svg {
+            width: 18px;
+            height: 18px;
+          }
+
+          .package-summary p {
+            margin: 0 0 0.5rem 0;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.6;
+            color: #e2e8f0;
+          }
+          .package-summary p:last-child {
+            margin-bottom: 0;
+          }
+
+          .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+          }
+
+          .features-list li {
+            position: relative;
+            padding-right: 1.8rem;
+            margin-bottom: 1rem;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(15px);
+          }
+
+          .features-list li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            top: 2px;
+            font-weight: bold;
+            font-size: 1.1rem;
+          }
+
+          /* تخصيص الألوان لكل باقة */
+          .card-1 .price-tag, .card-1 .total-text { color: #f472b6; }
+          .card-1 .features-list li::before { color: #f472b6; }
+          
+          .card-2 .price-tag, .card-2 .total-text { color: #34d399; }
+          .card-2 .features-list li::before { color: #34d399; }
+          
+          .card-3 .price-tag, .card-3 .total-text { color: #fb923c; }
+          .card-3 .features-list li::before { color: #fb923c; }
+
+          /* Layout Wrapper */
+          .page-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3.5rem;
+            z-index: 10;
+          }
+
+          /* Header */
+          .site-header {
+            text-align: center;
+            margin-top: 1rem;
+            width: 100%;
+          }
+          .site-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(135deg, #fff, #a0aec0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(255,255,255,0.1);
+          }
+          .site-header .main-subtitle {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-top: 0.5rem;
+            font-weight: 700;
+          }
+          .header-desc {
+            font-size: 1.05rem;
+            color: #94a3b8;
+            max-width: 650px;
+            margin: 1.5rem auto 0;
+            line-height: 1.8;
+            font-weight: 600;
+            background: rgba(255,255,255,0.03);
+            padding: 1.2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+          }
+
+          /* FAQ Section (مصغر) */
+          .faq-section {
+            width: 100%;
+            max-width: 700px; /* تم تصغير العرض قليلاً */
+            margin: 0 auto;
+          }
+          .faq-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #fff;
+          }
+          .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+          }
+          .faq-question {
+            width: 100%;
+            text-align: right;
+            background: none;
+            border: none;
+            color: #e2e8f0;
+            font-size: 1.1rem; /* تم تصغير الخط قليلاً */
+            font-weight: 700;
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 60px; /* تصغير ارتفاع الهيدر */
-        }
+            font-family: inherit;
+            transition: background 0.3s;
+          }
+          .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+          }
+          .faq-answer {
+            height: 0;
+            overflow: hidden;
+            padding: 0 1.5rem;
+            color: #94a3b8;
+            line-height: 1.7;
+            font-size: 0.95rem; /* تصغير خط الإجابة */
+            font-weight: 600;
+          }
+          .faq-answer p {
+            margin-bottom: 1.2rem;
+            margin-top: 0;
+          }
+          .faq-icon {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+            color: #3b82f6;
+          }
+          .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            color: #f43f5e;
+          }
 
-        .logo {
-            font-size: 1.3rem; /* تصغير الشعار */
-            font-weight: 800;
-            color: #fff;
-            letter-spacing: 0.5px;
-        }
-
-        .nav-links { display: flex; gap: 24px; }
-        .nav-links a { font-size: 1rem; color: var(--text-secondary); transition: var(--transition); }
-        .nav-links a:hover { color: #fff; }
-
-        /* =========================================
-           قسم البطل (Hero)
-           ========================================= */
-        .hero {
-            padding: 120px 0 50px; /* تقليل المسافات */
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: clamp(1.8rem, 4vw, 3.2rem); /* تصغير الخط الرئيسي */
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 16px;
-            background: linear-gradient(180deg, #FFFFFF 0%, #A1A1AA 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: clamp(1rem, 1.8vw, 1.2rem); /* تصغير الوصف */
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* تلميح السحب للموبايل */
-        .swipe-hint {
-            display: none;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            text-align: center;
-            margin-bottom: 12px;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 0.5; transform: translateX(0); }
-            50% { opacity: 1; transform: translateX(-5px); }
-            100% { opacity: 0.5; transform: translateX(0); }
-        }
-
-        /* =========================================
-           قسم الباقات والألوان المخصصة (الثيمات)
-           ========================================= */
-        .pricing-section {
-            padding: 10px 0 60px;
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px; /* تقليل الفراغ بين البطاقات */
-            align-items: stretch;
-            padding: 10px 0;
-        }
-
-        @keyframes borderFlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .card-wrapper {
-            position: relative;
-            border-radius: var(--radius-lg);
-            padding: 2px;
-            background-size: 300% 300%;
-            transition: var(--transition);
-            display: flex;
-            box-shadow: var(--shadow-glow);
-        }
-
-        .card-wrapper::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            border-radius: var(--radius-lg);
-            background: inherit;
-            filter: blur(12px);
-            opacity: 0.3;
-            z-index: -1;
-            transition: var(--transition);
-        }
-
-        .card-wrapper:hover {
-            transform: translateY(-8px) scale(1.01);
-        }
-
-        .card-wrapper:hover::before {
-            opacity: 0.6;
-            filter: blur(18px);
-        }
-
-        /* --- ثيم الباقة الاقتصادية --- */
-        .theme-basic {
-            background: linear-gradient(90deg, #3b82f6, #06b6d4, #3b82f6);
-            animation: borderFlow 5s linear infinite;
-        }
-        .theme-basic .package-icon { color: #06b6d4; border: 1px solid rgba(6, 182, 212, 0.3); background: rgba(6, 182, 212, 0.08); }
-        .theme-basic .features-list li svg { color: #06b6d4; }
-        
-        /* --- ثيم باقة النمو --- */
-        .theme-pro {
-            background: linear-gradient(90deg, #8b5cf6, #d946ef, #8b5cf6);
-            animation: borderFlow 5s linear infinite;
-            transform: scale(1.02); /* تكبير أقل من السابق */
-            z-index: 2;
-        }
-        .theme-pro .package-icon { color: #d946ef; border: 1px solid rgba(217, 70, 239, 0.3); background: rgba(217, 70, 239, 0.08); }
-        .theme-pro .features-list li svg { color: #d946ef; }
-        .theme-pro .total-badge { background: linear-gradient(90deg, #8b5cf6, #d946ef); color: #fff; border: none; }
-
-        /* --- ثيم باقة الـ VIP --- */
-        .theme-vip {
-            background: linear-gradient(90deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
-            animation: borderFlow 6s linear infinite;
-        }
-        .theme-vip .package-icon { color: #FBF5B7; border: 1px solid rgba(191, 149, 63, 0.5); background: rgba(191, 149, 63, 0.15); }
-        .theme-vip .features-list li svg { color: #D4AF37; }
-        .theme-vip .btn-secondary { background: linear-gradient(90deg, #BF953F, #AA771C); color: #000; border: none; font-weight: 800; }
-        .theme-vip .btn-secondary:hover { background: linear-gradient(90deg, #FCF6BA, #BF953F); transform: scale(1.02); }
-        .theme-vip .total-badge { color: #FBF5B7; border-color: rgba(191, 149, 63, 0.5); background: rgba(191, 149, 63, 0.1); }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: calc(var(--radius-lg) - 2px);
-            padding: 30px 20px; /* تقليل المسافات الداخلية */
+          /* Footer */
+          .site-footer {
             width: 100%;
-            display: flex;
-            flex-direction: column;
-            z-index: 1;
-        }
-
-        .package-icon {
-            width: 50px; /* تصغير الأيقونة */
-            height: 50px;
-            border-radius: 14px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        .package-icon svg { width: 24px; height: 24px; }
-
-        .card-header { margin-bottom: 20px; }
-        .card-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
-        .card-header p { font-size: 0.9rem; }
-        
-        .card-price {
-            font-size: 2.4rem; /* تصغير السعر */
-            font-weight: 800;
-            display: flex;
-            align-items: baseline;
-            gap: 6px;
-            margin-top: 12px;
-        }
-
-        .currency { font-size: 1rem; color: var(--text-secondary); }
-
-        .total-badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.05);
-            color: #fff;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-top: 12px;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .card-divider {
-            height: 1px;
-            background-color: var(--border-color);
-            margin: 20px 0;
-        }
-
-        .features-list { flex-grow: 1; }
-        .features-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 12px; /* تقليل المسافة بين المميزات */
-            font-size: 0.95rem; /* تصغير الخط */
-            color: #e4e4e7;
-        }
-
-        .features-list li svg {
-            flex-shrink: 0;
-            width: 18px; /* تصغير أيقونة الصح */
-            height: 18px;
-            margin-top: 3px;
-        }
-
-        .btn {
-            display: inline-block;
-            width: 100%;
-            padding: 14px 20px; /* تصغير الزر */
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 800;
             text-align: center;
-            transition: var(--transition);
-            margin-top: 24px;
-        }
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #64748b;
+            font-weight: 600;
+          }
+          .site-footer p {
+            margin: 0;
+          }
 
-        .btn-primary { background-color: #fff; color: #000; }
-        .btn-primary:hover { transform: scale(1.02); background-color: #e4e4e7; }
-        .btn-secondary { background-color: rgba(255,255,255,0.08); color: #fff; }
-        .btn-secondary:hover { background-color: rgba(255,255,255,0.15); }
-
-        /* =========================================
-           الأسئلة الشائعة
-           ========================================= */
-        .faq-section { max-width: 700px; margin: 0 auto 60px; } /* تقليل العرض والهوامش */
-        .section-title { text-align: center; font-size: 2rem; font-weight: 800; margin-bottom: 30px; }
-        .accordion-item { border-bottom: 1px solid var(--border-color); }
-        .accordion-header {
-            width: 100%; text-align: right; padding: 20px 0;
-            font-size: 1.1rem; font-weight: 700; color: #fff;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .accordion-icon { transition: transform 0.3s ease; width: 20px; height: 20px; }
-        .accordion-item.active .accordion-icon { transform: rotate(45deg); }
-        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
-        .accordion-inner { padding-bottom: 20px; color: var(--text-secondary); font-size: 0.95rem; }
-
-        /* =========================================
-           قسم الخاتمة (Final CTA Footer) بدلاً من الزر الثابت
-           ========================================= */
-        .final-cta {
-            text-align: center;
-            padding: 60px 20px;
-            background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.02) 100%);
-            border-top: 1px solid var(--border-color);
-            margin-top: 40px;
-        }
-
-        .final-cta h2 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 16px;
-        }
-
-        .final-cta p {
-            color: var(--text-secondary);
-            margin-bottom: 24px;
-            font-size: 1rem;
-        }
-
-        .final-cta .btn {
-            width: auto;
-            min-width: 250px;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* =========================================
-           الزر العائم (واتساب)
-           ========================================= */
-        .floating-wa {
-            position: fixed; bottom: 24px; right: 24px;
-            width: 55px; height: 55px;
-            background-color: #25D366; color: white;
+          /* WhatsApp FAB */
+          .whatsapp-fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem; 
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
-            z-index: 90; transition: var(--transition);
-        }
-        .floating-wa:hover { transform: scale(1.1); }
-        .floating-wa svg { width: 28px; height: 28px; }
-
-        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.7s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        /* =========================================
-           التجاوب للموبايل (السحب الأفقي)
-           ========================================= */
-        @media (max-width: 900px) {
-            .nav-links { display: none; }
-            .hero { padding: 90px 0 20px; }
-            
-            .swipe-hint { display: block; }
-
-            .pricing-grid {
-                display: flex;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                gap: 12px;
-                padding: 10px 20px 30px; 
-                margin: 0 -20px; 
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none; 
-            }
-            .pricing-grid::-webkit-scrollbar { display: none; }
-
-            .card-wrapper {
-                min-width: 80%; /* تصغير العرض للموبايل ليكشف جزء من الباقة المجاورة */
-                scroll-snap-align: center;
-                flex: 0 0 auto;
-            }
-
-            .card-wrapper.theme-pro {
-                transform: none; 
-            }
-            
-            .card-wrapper:hover { transform: translateY(-3px); }
-
-            .card { padding: 24px 16px; }
-
-            .card-title { font-size: 1.3rem; }
-            .card-price { font-size: 2rem; }
-            .features-list li { font-size: 0.9rem; margin-bottom: 10px; }
-
-            .floating-wa { bottom: 20px; right: 16px; width: 50px; height: 50px; }
-            .floating-wa svg { width: 24px; height: 24px; }
-            .faq-section { padding: 0 20px; }
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            transition: transform 0.3s, box-shadow 0.3s;
+          }
+          .whatsapp-fab:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+          }
+          .whatsapp-fab svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+          }
         }
     </style>
 </head>
 <body>
 
-    <!-- شريط التنقل -->
-    <header id="main-header">
-        <div class="container nav-content">
-            <div class="logo">Ahmed Alkhazali</div>
-            <nav class="nav-links">
-                <a href="#pricing">الباقات</a>
-                <a href="#faq">الأسئلة الشائعة</a>
-            </nav>
+    <div class="page-wrapper">
+      
+      <header class="site-header">
+        <h1>Ahmed Alkhazali</h1>
+        <p class="main-subtitle">باقات تصميم السوشيال ميديا الاحترافية لمشروعك</p>
+        <div class="header-desc">
+          مرحباً بك! صُممت هذه الصفحة لتوضيح آلية عمل الباقات وتفاصيل كل باقة بشكل كامل. اختر الباقة التي تتناسب مع احتياجات مشروعك التسويقية وارتقِ بهويتك البصرية إلى مستوى أعلى من الاحترافية.
         </div>
-    </header>
+      </header>
 
-    <main>
-        <!-- قسم البطل -->
-        <section class="hero container reveal">
-            <h1>باقات تصميم سوشيال ميديا ترفع شكل مشروعك</h1>
-            <p>تصاميم احترافية بهوية متناسقة — جاهزة للنشر، ومصممة لزيادة التفاعل.</p>
-        </section>
-
-        <!-- قسم الباقات -->
-        <section id="pricing" class="pricing-section container">
-            
-            <!-- تلميح السحب للموبايل فقط -->
-            <div class="swipe-hint">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-left: 4px;">
-                    <path d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                </svg>
-                اسحب يميناً ويساراً لرؤية الباقات
+      <div class="packages-wrapper">
+      
+      <!-- الباقة 1 -->
+      <div class="package-card card-1">
+        <button class="chaos-button" data-color1="1.0,0.0,0.5" data-color2="0.3,0.5,1.5" data-speed-mult="1.0" data-amp-mult="1.0">
+          <canvas class="chaos-canvas"></canvas>
+          <div class="chaos-label">
+            <div class="chaos-label-inner">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+              الباقة الاقتصادية
             </div>
-
-            <div class="pricing-grid">
-                
-                <!-- الباقة الاقتصادية -->
-                <div class="card-wrapper theme-basic reveal">
-                    <div class="card">
-                        <!-- أيقونة الصاروخ -->
-                        <div class="package-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
-                        </div>
-                        <div class="card-header">
-                            <h3 class="card-title">باقة الظهور (الاقتصادية)</h3>
-                            <p style="color: var(--text-secondary);">للانطلاقة وبناء حضور أساسي.</p>
-                            <div class="card-price">
-                                <span>350,000</span>
-                                <span class="currency">د.ع</span>
-                            </div>
-                            <div class="total-badge">المجموع: 23 تصميماً</div>
-                        </div>
-                        
-                        <div class="card-divider"></div>
-                        
-                        <ul class="features-list">
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong>15 منشور (Feed Post)</strong> احترافي</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong>8 قصص (Story)</strong> جذابة</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>تصاميم مخصصة تعتمد على هوية وألوان اللوغو</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>تنسيق صور المنتجات مع نصوص توضيحية</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>إمكانية تعديلات بسيطة لضمان مطابقة الرؤية</span></li>
-                        </ul>
-
-                        <a href="https://wa.me/9647766667722?text=أهلاً%20أحمد،%20أريد%20الاستفسار%20عن%20باقة%20الظهور%20الاقتصادية" class="btn btn-secondary">اختيار الباقة</a>
-                    </div>
-                </div>
-
-                <!-- الباقة المتقدمة -->
-                <div class="card-wrapper theme-pro reveal">
-                    <div class="card">
-                        <!-- أيقونة السهم الصاعد -->
-                        <div class="package-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
-                        </div>
-                        <div class="card-header">
-                            <h3 class="card-title">باقة النمو (المتقدمة)</h3>
-                            <p style="color: var(--text-secondary);">الأكثر طلباً لتسريع التفاعل والانتشار.</p>
-                            <div class="card-price">
-                                <span>450,000</span>
-                                <span class="currency">د.ع</span>
-                            </div>
-                            <div class="total-badge">المجموع: 34 تصميماً</div>
-                        </div>
-                        
-                        <div class="card-divider"></div>
-                        
-                        <ul class="features-list">
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong>22 منشور (Feed Post)</strong> متنوع</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong>12 قصة (Story)</strong> بتنسيقات عصرية</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>معالجة الصور لتحسين الجاذبية</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>تصميم عناوين تسويقية ملفتة</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>تنسيق موحد للبروفايل (Grid Look)</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong>هدية:</strong> تصميم غلاف لصفحة الفيسبوك</span></li>
-                        </ul>
-
-                        <a href="https://wa.me/9647766667722?text=أهلاً%20أحمد،%20أريد%20الاستفسار%20عن%20باقة%20النمو%20المتقدمة" class="btn btn-primary">اختيار الباقة</a>
-                    </div>
-                </div>
-
-                <!-- الباقة الاحترافية (الذهبية) -->
-                <div class="card-wrapper theme-vip reveal">
-                    <div class="card">
-                        <!-- أيقونة التاج -->
-                        <div class="package-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path></svg>
-                        </div>
-                        <div class="card-header">
-                            <h3 class="card-title">باقة التميز (الاحترافية)</h3>
-                            <p style="color: var(--text-secondary);">لتأسيس براند قوي وهوية متكاملة.</p>
-                            <div class="card-price">
-                                <span>650,000</span>
-                                <span class="currency">د.ع</span>
-                            </div>
-                            <div class="total-badge">المجموع: 50 تصميماً</div>
-                        </div>
-                        
-                        <div class="card-divider"></div>
-                        
-                        <ul class="features-list">
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong>30 منشور (Feed Post)</strong> محتوى شهر</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong>20 قصة (Story)</strong> (ثابت ومتحرك)</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>دمج صوري متقدم للإعلانات</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>كتابة المحتوى والهاشتاجات</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>تصميم أيقونات الهايلايت</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>تعديلات مفتوحة للوصول للأفضل</span></li>
-                        </ul>
-
-                        <a href="https://wa.me/9647766667722?text=أهلاً%20أحمد،%20أريد%20الاستفسار%20عن%20باقة%20التميز%20الاحترافية" class="btn btn-secondary">اختيار الباقة (VIP)</a>
-                    </div>
-                </div>
+            <span class="chaos-subtitle">باقة الظهور</span>
+          </div>
+        </button>
+        <div class="package-details">
+          <div class="details-inner">
+            <div class="price-tag">
+              350,000
+              <span>دينار عراقي / شهرياً</span>
             </div>
-        </section>
-
-        <!-- قسم الأسئلة الشائعة -->
-        <section id="faq" class="faq-section reveal">
-            <h2 class="section-title">الأسئلة الشائعة</h2>
-            
-            <div class="accordion">
-                <div class="accordion-item">
-                    <button class="accordion-header" aria-expanded="false">
-                        <span>هل يمكنني تعديل التصاميم بعد استلامها؟</span>
-                        <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                    </button>
-                    <div class="accordion-content">
-                        <div class="accordion-inner">نعم بالتأكيد. نوفر لك إمكانية طلب تعديلات لضمان توافق التصاميم تماماً مع رؤيتك وتطلعات مشروعك.</div>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" aria-expanded="false">
-                        <span>متى يتم تسليم التصاميم؟</span>
-                        <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                    </button>
-                    <div class="accordion-content">
-                        <div class="accordion-inner">عادةً نقوم بتسليم دفعة أولى خلال 3 إلى 5 أيام عمل من استلام متطلبات ومحتوى المشروع لتتمكن من البدء.</div>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" aria-expanded="false">
-                        <span>كيف تتم عملية الدفع؟</span>
-                        <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                    </button>
-                    <div class="accordion-content">
-                        <div class="accordion-inner">يتم دفع 50% كعربون قبل البدء بالعمل لضمان الجدية، والـ 50% المتبقية تدفع عند تسليم الملفات النهائية.</div>
-                    </div>
-                </div>
+            <div class="package-summary">
+              <div class="total-designs">
+                <span class="total-number">23</span>
+                <span class="total-text">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  عدد التصاميم
+                </span>
+              </div>
+              <p>15 منشور (Feed Post) احترافي</p>
+              <p>8 قصص (Story) جذابة</p>
             </div>
-        </section>
+            <ul class="features-list">
+              <li>تصاميم مخصصة تعتمد على هوية اللوغو والألوان الخاصة بك.</li>
+              <li>تنسيق صور المنتجات وإضافة النصوص التوضيحية.</li>
+              <li>تسليم الصور بجودة عالية جاهزة للنشر الفوري.</li>
+              <li>إمكانية إجراء تعديلات بسيطة لضمان مطابقة الرؤية.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-        <!-- قسم الخاتمة (Final CTA) المضاف حديثاً بدلاً من الزر الثابت -->
-        <section class="final-cta reveal">
-            <div class="container">
-                <h2>جاهز للارتقاء بمشروعك؟</h2>
-                <p>تواصل معي الآن لنبدأ برحلة نجاح بصرية تليق بعلامتك التجارية.</p>
-                <a href="https://wa.me/9647766667722" class="btn btn-primary">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    تواصل معي الآن
-                </a>
+      <!-- الباقة 2 -->
+      <div class="package-card card-2">
+        <button class="chaos-button" data-color1="0.0,1.0,0.5" data-color2="0.0,0.4,1.0" data-speed-mult="0.6" data-amp-mult="0.5">
+          <canvas class="chaos-canvas"></canvas>
+          <div class="chaos-label">
+            <div class="chaos-label-inner">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+              الباقة المتقدمة
             </div>
-        </section>
-    </main>
+            <span class="chaos-subtitle">باقة النمو</span>
+          </div>
+        </button>
+        <div class="package-details">
+          <div class="details-inner">
+            <div class="price-tag">
+              450,000
+              <span>دينار عراقي / شهرياً</span>
+            </div>
+            <div class="package-summary">
+              <div class="total-designs">
+                <span class="total-number">34</span>
+                <span class="total-text">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  عدد التصاميم
+                </span>
+              </div>
+              <p>22 منشور (Feed Post) متنوع</p>
+              <p>12 قصة (Story) بتنسيقات عصرية</p>
+            </div>
+            <ul class="features-list">
+              <li>معالجة الصور (Color Grading) لتحسين جاذبية المنتجات.</li>
+              <li>تصميم عناوين تسويقية ملفتة داخل التصميم.</li>
+              <li>تنسيق موحد للبروفايل (Grid Look) ليعطي طابعاً احترافياً للصفحة.</li>
+              <li>هدية: تصميم غلاف (Cover) لصفحة الفيسبوك.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-    <!-- الزر العائم (واتساب) -->
-    <a href="https://wa.me/9647766667722" class="floating-wa" target="_blank" aria-label="تواصل واتساب">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <!-- الباقة 3 -->
+      <div class="package-card card-3">
+        <button class="chaos-button" data-color1="1.0,0.2,0.0" data-color2="1.0,0.8,0.0" data-speed-mult="1.6" data-amp-mult="1.5">
+          <canvas class="chaos-canvas"></canvas>
+          <div class="chaos-label">
+            <div class="chaos-label-inner">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"></path><path d="M11 3 8 9l4 13"></path><path d="M12.96 3 16 9l-4 13"></path></svg>
+              الباقة الاحترافية
+            </div>
+            <span class="chaos-subtitle">باقة التميز</span>
+          </div>
+        </button>
+        <div class="package-details">
+          <div class="details-inner">
+            <div class="price-tag">
+              650,000
+              <span>دينار عراقي / شهرياً</span>
+            </div>
+            <div class="package-summary">
+              <div class="total-designs">
+                <span class="total-number">50</span>
+                <span class="total-text">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  عدد التصاميم
+                </span>
+              </div>
+              <p>30 منشور (Feed Post) - محتوى كامل للشهر</p>
+              <p>20 قصة (Story) تشمل الثابت والمتحرك البسيط</p>
+            </div>
+            <ul class="features-list">
+              <li>دمج صوري متقدم (Photo Manipulation) للبوستات الإعلانية.</li>
+              <li>كتابة المحتوى النصي (Captions) والهاشتاجات المناسبة لكل منشور.</li>
+              <li>تصميم أيقونات الهايلايت (Highlight Covers) لترتيب حساب الإنستغرام.</li>
+              <li>دعم فني وتعديلات مفتوحة لضمان الوصول لأفضل نتيجة بصريّة.</li>
+              <li>تنسيق الهوية البصرية بشكل كامل لتظهر كبراند عالمي.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <section class="faq-section">
+        <h2>الأسئلة الشائعة</h2>
+        <div class="faq-container">
+          
+          <div class="faq-item">
+            <button class="faq-question">
+              هل الباقات تشمل كتابة المحتوى الإعلاني؟
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>نعم، الباقة الاحترافية والمتقدمة تشمل كتابة المحتوى الإعلاني (Captions) والهاشتاجات المناسبة لضمان أفضل تفاعل مع منشوراتك.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              هل يمكنني طلب تعديل على التصميم؟
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>بالتأكيد، نحن نوفر مراجعات وتعديلات لضمان رضاك التام عن النتيجة النهائية ومطابقتها لرؤيتك وهوية مشروعك.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              أين وكيف يتم تسليم التصاميم النهائية؟
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>يتم تسليم جميع التصاميم والمواد النهائية بجودة عالية كملفات (Files) عبر تطبيق تيليجرام (Telegram) لضمان الحفاظ على دقة الصور وسهولة الوصول إليها.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              ما هي آلية الدفع المتبعة؟
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>نظام الدفع لدينا مرن لضمان حقوق الطرفين؛ حيث يتم دفع نصف المبلغ (50%) كعربون للبدء بالعمل، والنصف الآخر يتم سداده بعد الانتهاء وتسليم كافة التصاميم.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>© 2026 Ahmed Alkhazali. جميع الحقوق محفوظة.</p>
+      </footer>
+
+    </div>
+
+    <!-- WhatsApp Floating Action Button -->
+    <a href="https://wa.me/9647766667722" class="whatsapp-fab" target="_blank" aria-label="تواصل معنا على الواتساب">
+      <svg viewBox="0 0 24 24">
+        <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.126.554 4.184 1.606 6.012L.15 23.332l5.441-1.428A11.97 11.97 0 0 0 12.031 24c6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm0 22.016c-1.801 0-3.56-.484-5.111-1.405l-.367-.218-3.794.996.996-3.795-.218-.367A9.973 9.973 0 0 1 2.015 12.03c0-5.541 4.505-10.046 10.046-10.046s10.046 4.505 10.046 10.046-4.505 10.046-10.046 10.046zm5.517-7.536c-.302-.151-1.792-.885-2.069-.986-.277-.101-.479-.151-.68.151-.202.302-.781.986-.957 1.188-.176.202-.353.227-.655.076-.302-.151-1.279-.472-2.437-1.505-.901-.804-1.508-1.797-1.684-2.1-.176-.302-.019-.465.133-.616.136-.136.302-.353.453-.529.151-.176.202-.302.302-.504.101-.202.05-.378-.025-.529-.076-.151-.68-1.638-.932-2.243-.245-.591-.494-.51-.68-.52-.176-.008-.378-.008-.58-.008-.202 0-.529.076-.806.378-.277.302-1.058 1.033-1.058 2.519s1.083 2.923 1.234 3.125c.151.202 2.13 3.252 5.161 4.558.721.311 1.284.496 1.724.635.724.23 1.383.197 1.901.12.583-.087 1.792-.731 2.044-1.437.252-.706.252-1.31.176-1.437-.076-.127-.277-.202-.58-.353z"/>
+      </svg>
     </a>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            // 1. منطق إخفاء الهيدر عند النزول (Hide Header on Scroll)
-            let lastScrollY = window.scrollY;
-            const header = document.getElementById('main-header');
-            
-            window.addEventListener('scroll', () => {
-                // إذا نزلنا أكثر من 80 بكسل والنزول للأسفل: اخفِ الشريط
-                if (window.scrollY > lastScrollY && window.scrollY > 80) {
-                    header.classList.add('header-hidden');
-                } else {
-                    // إذا صعدنا للأعلى: أظهر الشريط
-                    header.classList.remove('header-hidden');
-                }
-                lastScrollY = window.scrollY;
-            });
+    <script type="module">
+        import gsap from 'https://cdn.skypack.dev/gsap@3.13.0'
+        
+        // Vertex shader - pass through UV coordinates
+        const vertexShaderSource = `
+          attribute vec2 a_position;
+          void main() {
+            gl_Position = vec4(a_position, 0.0, 1.0);
+          }
+        `
 
-            // 2. الأسئلة الشائعة (Accordion)
-            const accordionHeaders = document.querySelectorAll('.accordion-header');
-            accordionHeaders.forEach(header => {
-                header.addEventListener('click', () => {
-                    const item = header.parentElement;
-                    const content = header.nextElementSibling;
-                    const isOpen = item.classList.contains('active');
+        // Fragment shader - converted from Metal shader
+        const fragmentShaderSource = `
+          precision highp float;
 
-                    document.querySelectorAll('.accordion-item').forEach(otherItem => {
-                        otherItem.classList.remove('active');
-                        otherItem.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
-                        otherItem.querySelector('.accordion-content').style.maxHeight = null;
-                    });
+          uniform vec2 u_resolution;
+          uniform float u_time;
+          uniform float u_tap;
+          uniform float u_speed;
+          uniform float u_amplitude;
+          uniform float u_pulseMin;
+          uniform float u_pulseMax;
+          uniform float u_noiseType;
+          
+          uniform vec3 u_color1;
+          uniform vec3 u_color2;
 
-                    if (!isOpen) {
-                        item.classList.add('active');
-                        header.setAttribute('aria-expanded', 'true');
-                        content.style.maxHeight = content.scrollHeight + "px";
-                    }
-                });
-            });
+          // Hash-based noise (original)
+          float hash(float n) {
+            return fract(sin(n) * 753.5453123);
+          }
 
-            // 3. تأثيرات الظهور عند التمرير (Scroll Reveal)
-            const revealElements = document.querySelectorAll('.reveal');
-            const revealObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-            
-            revealElements.forEach(el => revealObserver.observe(el));
-            
-            // تشغيل الظهور للعناصر الموجودة أعلى الصفحة مباشرة
-            setTimeout(() => {
-                revealElements.forEach(el => {
-                    if (el.getBoundingClientRect().top < window.innerHeight) {
-                        el.classList.add('visible');
-                    }
-                });
-            }, 100);
-            
+          float noiseHash(vec2 x) {
+            vec2 p = floor(x);
+            vec2 f = fract(x);
+            f = f * f * (3.0 - 2.0 * f);
+
+            float n = p.x + p.y * 157.0;
+            return mix(
+              mix(hash(n + 0.0), hash(n + 1.0), f.x),
+              mix(hash(n + 157.0), hash(n + 158.0), f.x),
+              f.y
+            );
+          }
+
+          // Trigonometric noise (more periodic)
+          float noiseTrig(vec2 p) {
+            float x = p.x;
+            float y = p.y;
+
+            float n = sin(x * 1.0 + sin(y * 1.3)) * 0.5;
+            n += sin(y * 1.0 + sin(x * 1.1)) * 0.5;
+            n += sin((x + y) * 0.5) * 0.25;
+            n += sin((x - y) * 0.7) * 0.25;
+
+            return n * 0.5 + 0.5;
+          }
+
+          // Noise dispatcher
+          float noise(vec2 p) {
+            if (u_noiseType < 0.5) {
+              return noiseHash(p);
+            } else {
+              return noiseTrig(p);
+            }
+          }
+
+          // Fractional Brownian Motion
+          float fbm(vec2 p, vec3 a) {
+            float v = 0.0;
+            v += noise(p * a.x) * 0.50;
+            v += noise(p * a.y) * 1.50;
+            v += noise(p * a.z) * 0.125 * 0.1;
+            return v;
+          }
+
+          // Draw animated lines
+          vec3 drawLines(vec2 uv, vec3 fbmOffset, vec3 color1, float secs) {
+            float timeVal = secs * 0.1;
+            vec3 finalColor = vec3(0.0);
+
+            vec3 colorSets[4];
+            colorSets[0] = vec3(0.7, 0.05, 1.0);
+            colorSets[1] = vec3(1.0, 0.19, 0.0);
+            colorSets[2] = vec3(0.0, 1.0, 0.3);
+            colorSets[3] = vec3(0.0, 0.38, 1.0);
+
+            // First pass - base lines
+            for(int i = 0; i < 4; i++) {
+              float indexAsFloat = float(i);
+              float amp = u_amplitude + (indexAsFloat * 0.0);
+              float period = 2.0 + (indexAsFloat + 2.0);
+              float thickness = mix(0.4, 0.2, noise(uv * 2.0));
+
+              float t = abs(1.0 / (sin(uv.y + fbm(uv + timeVal * period, fbmOffset)) * amp) * thickness);
+
+              finalColor += t * colorSets[i];
+            }
+
+            // Second pass - secondary lines
+            for(int i = 0; i < 4; i++) {
+              float indexAsFloat = float(i);
+              float amp = (u_amplitude * 0.5) + (indexAsFloat * 5.0);
+              float period = 9.0 + (indexAsFloat + 2.0);
+              float thickness = mix(0.1, 0.1, noise(uv * 12.0));
+
+              float t = abs(1.0 / (sin(uv.y + fbm(uv + timeVal * period, fbmOffset)) * amp) * thickness);
+
+              finalColor += t * colorSets[i] * color1;
+            }
+
+            return finalColor;
+          }
+
+          void main() {
+            // Normalize coordinates matching original Metal shader
+            vec2 uv = (gl_FragCoord.xy / u_resolution.x) * 1.0 - 1.0;
+            uv *= 1.5;
+
+            vec3 lineColor1 = u_color1;
+            vec3 lineColor2 = u_color2;
+
+            float spread = abs(u_tap);
+            vec3 finalColor = vec3(0.0);
+
+            float t = sin(u_time) * 0.5 + 0.5;
+            float pulse = mix(u_pulseMin, u_pulseMax, t);
+
+            // Combine both line passes
+            finalColor = drawLines(uv, vec3(65.2, 40.0, 4.0), lineColor1, u_time * u_speed) * pulse;
+            finalColor += drawLines(uv, vec3(5.0 * spread / 2.0, 2.1 * spread, 1.0), lineColor2, u_time * u_speed);
+
+            gl_FragColor = vec4(finalColor, 1.0);
+          }
+        `
+
+        // Core Configuration
+        const config = {
+          noiseType: 'trig',
+          // Resting state
+          restingSpeed: 0.35,
+          restingAmplitude: 80,
+          restingPulseMin: 0.05,
+          restingPulseMax: 0.2,
+          restingTap: 1.0,
+          // Active state 
+          activeSpeed: 2.8,
+          activeAmplitude: 10,
+          activePulseMin: 0.05,
+          activePulseMax: 0.4,
+          activeTap: 1.0,
+          // Animation
+          activeDuration: 0.26,
+          activeEase: 'power2.out',
+          restingDuration: 3,
+          restingEase: 'power2.out',
+        }
+
+        class ChaosButton {
+          constructor(button, config) {
+            this.button = button
+            this.canvas = button.querySelector('.chaos-canvas')
+            this.config = config
+            this.startTime = Date.now()
+            this.lastTime = 0
+            this.phase = 0 
+
+            this.color1 = (this.button.dataset.color1 || '1.0,0.0,0.5').split(',').map(parseFloat)
+            this.color2 = (this.button.dataset.color2 || '0.3,0.5,1.5').split(',').map(parseFloat)
+            this.speedMult = parseFloat(this.button.dataset.speedMult || '1.0')
+            this.ampMult = parseFloat(this.button.dataset.ampMult || '1.0')
+
+            this.currentSpeed = config.restingSpeed
+            this.currentAmplitude = config.restingAmplitude
+            this.currentPulseMin = config.restingPulseMin
+            this.currentPulseMax = config.restingPulseMax
+            this.currentTap = config.restingTap
+
+            this.setupWebGL()
+            this.setupEvents()
+            this.render()
+          }
+
+          setupWebGL() {
+            const gl = this.canvas.getContext('webgl', {
+              alpha: false,
+              antialias: true,
+            })
+
+            if (!gl) return
+
+            this.gl = gl
+
+            const vertexShader = this.compileShader(gl.VERTEX_SHADER, vertexShaderSource)
+            const fragmentShader = this.compileShader(gl.FRAGMENT_SHADER, fragmentShaderSource)
+
+            const program = gl.createProgram()
+            gl.attachShader(program, vertexShader)
+            gl.attachShader(program, fragmentShader)
+            gl.linkProgram(program)
+
+            this.program = program
+            gl.useProgram(program)
+
+            const positions = new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1])
+            const buffer = gl.createBuffer()
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+            gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW)
+
+            const positionLocation = gl.getAttribLocation(program, 'a_position')
+            gl.enableVertexAttribArray(positionLocation)
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0)
+
+            this.uniformLocations = {
+              resolution: gl.getUniformLocation(program, 'u_resolution'),
+              time: gl.getUniformLocation(program, 'u_time'),
+              tap: gl.getUniformLocation(program, 'u_tap'),
+              speed: gl.getUniformLocation(program, 'u_speed'),
+              amplitude: gl.getUniformLocation(program, 'u_amplitude'),
+              pulseMin: gl.getUniformLocation(program, 'u_pulseMin'),
+              pulseMax: gl.getUniformLocation(program, 'u_pulseMax'),
+              noiseType: gl.getUniformLocation(program, 'u_noiseType'),
+              color1: gl.getUniformLocation(program, 'u_color1'),
+              color2: gl.getUniformLocation(program, 'u_color2'),
+            }
+
+            this.resize()
+          }
+
+          compileShader(type, source) {
+            const shader = this.gl.createShader(type)
+            this.gl.shaderSource(shader, source)
+            this.gl.compileShader(shader)
+            return shader
+          }
+
+          resize() {
+            const dpr = Math.min(window.devicePixelRatio, 2)
+            const rect = this.button.getBoundingClientRect()
+
+            this.canvas.width = rect.width * dpr
+            this.canvas.height = rect.height * dpr
+
+            this.gl.viewport(0, 0, this.canvas.width, this.canvas.height)
+            this.gl.uniform2f(this.uniformLocations.resolution, this.canvas.width, this.canvas.height)
+          }
+
+          setupEvents() {
+            const activate = () => {
+              gsap.killTweensOf(this)
+              gsap.to(this, {
+                currentSpeed: this.config.activeSpeed,
+                currentAmplitude: this.config.activeAmplitude,
+                currentPulseMin: this.config.activePulseMin,
+                currentPulseMax: this.config.activePulseMax,
+                currentTap: this.config.activeTap,
+                duration: this.config.activeDuration,
+                ease: this.config.activeEase,
+              })
+            }
+
+            const deactivate = () => {
+              gsap.killTweensOf(this)
+              gsap.to(this, {
+                currentSpeed: this.config.restingSpeed,
+                currentAmplitude: this.config.restingAmplitude,
+                currentPulseMin: this.config.restingPulseMin,
+                currentPulseMax: this.config.restingPulseMax,
+                currentTap: this.config.restingTap,
+                duration: this.config.restingDuration,
+                ease: this.config.restingEase,
+              })
+            }
+
+            this.button.addEventListener('mouseenter', activate)
+            this.button.addEventListener('mouseleave', deactivate)
+            this.button.addEventListener('touchstart', activate)
+            this.button.addEventListener('touchend', deactivate)
+
+            window.addEventListener('resize', () => this.resize())
+          }
+
+          render = () => {
+            const time = (Date.now() - this.startTime) / 1000
+            const deltaTime = time - this.lastTime
+            this.lastTime = time
+
+            this.phase += deltaTime * this.currentSpeed * this.speedMult
+
+            if (this.phase > 1000) {
+              this.phase = this.phase % 1000
+            }
+
+            this.gl.uniform1f(this.uniformLocations.time, this.phase)
+            this.gl.uniform1f(this.uniformLocations.tap, this.currentTap)
+            this.gl.uniform1f(this.uniformLocations.speed, 1.0)
+            this.gl.uniform1f(this.uniformLocations.amplitude, this.currentAmplitude * this.ampMult)
+            this.gl.uniform1f(this.uniformLocations.pulseMin, this.currentPulseMin)
+            this.gl.uniform1f(this.uniformLocations.pulseMax, this.currentPulseMax)
+            this.gl.uniform1f(this.uniformLocations.noiseType, this.config.noiseType === 'trig' ? 1.0 : 0.0)
+
+            this.gl.uniform3f(this.uniformLocations.color1, this.color1[0], this.color1[1], this.color1[2])
+            this.gl.uniform3f(this.uniformLocations.color2, this.color2[0], this.color2[1], this.color2[2])
+
+            this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4)
+
+            requestAnimationFrame(this.render)
+          }
+        }
+
+        // Initialize chaos buttons
+        const chaosButtons = []
+        document.querySelectorAll('.chaos-button').forEach(button => {
+          chaosButtons.push(new ChaosButton(button, config))
+        })
+
+        // Expand / Collapse Details Animation Logic
+        const cards = document.querySelectorAll('.package-card');
+        
+        cards.forEach(card => {
+          const btn = card.querySelector('.chaos-button');
+          const details = card.querySelector('.package-details');
+          const listItems = card.querySelectorAll('.features-list li');
+          
+          const tl = gsap.timeline({ paused: true, reversed: true });
+          
+          tl.to(details, {
+            height: 'auto',
+            opacity: 1,
+            duration: 0.5,
+            ease: 'power3.inOut'
+          })
+          .to(listItems, {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            stagger: 0.08,
+            ease: 'back.out(1.5)'
+          }, "-=0.2");
+
+          btn.addEventListener('click', () => {
+            if (tl.reversed()) {
+              tl.play();
+            } else {
+              tl.reverse();
+            }
+          });
+          
+          card.tl = tl; 
         });
+
+        // FAQ Accordion Logic
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            
+            btn.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        gsap.to(otherItem.querySelector('.faq-answer'), { height: 0, duration: 0.3, ease: 'power2.out' });
+                    }
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                    gsap.set(answer, { height: 'auto' });
+                    const fullHeight = answer.offsetHeight;
+                    gsap.set(answer, { height: 0 });
+                    gsap.to(answer, { height: fullHeight, duration: 0.3, ease: 'power2.out' });
+                } else {
+                    item.classList.remove('active');
+                    gsap.to(answer, { height: 0, duration: 0.3, ease: 'power2.out' });
+                }
+            });
+        });
+
     </script>
 </body>
 </html>
